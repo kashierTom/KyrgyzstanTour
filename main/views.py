@@ -16,4 +16,4 @@ def index(request):
         "features": features,
     }
 
-    return render(request, "main/index.html", context)
+    return render(request,  context)

@@ -1,6 +1,7 @@
 from django.db import models
 
-# Create your models here.
+
+
 class MainPagePicture(models.Model):
     pictures = models.ImageField('picture of main page',
                                  upload_to="images/",
@@ -18,6 +19,7 @@ class MainPageTitle(models.Model):
 
     def __str__(self):
         return self.title
+
 
 
 class Description(models.Model):
