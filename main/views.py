@@ -1,9 +1,19 @@
+# main/views.py
+
 from django.shortcuts import render
-from django.http import HttpResponse
+from .models import *
 
 
 def index(request):
-    return render(request, '')
+    content = MainPagePicture.objects.first()
 
-def about(request):
-    return HttpResponse('<h4>Avout</h4>')
+    features = TourFeatures.objects.filter(
+        is_active=True
+    ).order_by("order")
+
+    context = {
+        "content": content,
+        "features": features,
+    }
+
+    return render(request, "main/index.html", context)
