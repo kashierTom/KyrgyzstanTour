@@ -27,7 +27,6 @@ class Description(models.Model):
 
     class Meta:
         verbose_name = "Description"
-        abstract = True
 
 
 class TourFeatures(models.Model):

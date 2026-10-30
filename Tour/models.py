@@ -1,5 +1,14 @@
 from django.db import models
-from rest_framework.fields import CharField
+from rest_framework.fields import CharField, ImageField
+
+
+class Service(models.Model):
+    name = models.CharField(max_length=80)
+    description = models.CharField(max_length=300)
+    icon = models.ImageField(upload_to='service/')
+
+    def __str__(self):
+        return self.name
 
 
 class Location(models.Model):   # ЛОКАЦИЯ (место, страна)
@@ -21,6 +30,13 @@ class Tour(models.Model):                               #ТУР
         related_name='tours',
         verbose_name='Локации'
     )
+    services = models.ManyToManyField(
+        Service,
+        related_name='services',
+        verbose_name='услуги',
+        blank=True
+    )
+
     is_active = models.BooleanField(default=True)           #Делает тур активным и неактивным
 
 
@@ -30,7 +46,3 @@ class Tour(models.Model):                               #ТУР
     class Meta:
         db_table = 'tour'
         ordering = ['-pk']
-
-class Services(models.Model):
-        name = CharField(max_length=80)
-        description = CharField(max_length=300)
