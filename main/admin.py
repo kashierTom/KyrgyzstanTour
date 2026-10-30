@@ -3,3 +3,5 @@ from .models import *
 
 admin.site.register(MainPagePicture)
 admin.site.register(MainPageTitle)
+admin.site.register(Description)
+admin.site.register(TourFeatures)

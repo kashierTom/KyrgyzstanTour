@@ -4,7 +4,7 @@ from django.db import models
 
 class MainPagePicture(models.Model):
     pictures = models.ImageField('picture of main page',
-                                 upload_to="images/",
+                                 upload_to="main_page/",
                                  blank=True,
                                  null=True,)
 
