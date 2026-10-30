@@ -5,7 +5,7 @@ from rest_framework.fields import CharField, ImageField
 class Service(models.Model):
     name = models.CharField(max_length=80)
     description = models.CharField(max_length=300)
-    icon = models.ImageField(upload_to='service/')
+    icon = models.ImageField(upload_to='service/', blank=True, null=True)
 
     def __str__(self):
         return self.name
