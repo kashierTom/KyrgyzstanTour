@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'main',
     'Tour',
     'contacts',
+    'exeperience',
 
 ]
 
