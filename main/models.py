@@ -1,9 +1,25 @@
 from django.db import models
 
 class TitleAndDescriptions(models.Model):
-    title = models.CharField('title of main page',max_length=100)
-    subtitle = models.CharField('subtitle of main page',max_length=100,blank=True)
+    class Page(models.TextChoices):
+            HOME = 'home', 'Главная страница'
+            TOURS = 'tours', 'Туры'
+            EXPERIENCE = 'experience', 'опыт'
+
+
+    page = models.CharField('page title', max_length=10, choices=Page.choices)
+    title = models.CharField('title', max_length=100)
+    subtitle = models.CharField('subtitle', max_length=100, blank=True)
     description = models.TextField("Description")
+    # order = models.PositiveIntegerField('порядок показа', default=0)
+    is_active = models.BooleanField(default=True)
+
+
+    class Meta:
+        # ordering = ('order','id')
+        verbose_name = "Заголовок и описание"
+        verbose_name_plural = "Заголовоки и описания"
+
 
     def __str__(self):
         return self.title
@@ -11,12 +27,12 @@ class TitleAndDescriptions(models.Model):
 
 
 class ImageSlider (models.Model):
-
     class Page(models.TextChoices):
         HOME = 'home', 'Главная страница'
         TOURS = 'tours', 'Туры'
+        EXPERIENCE = 'experience', 'опыт'
 
-    page = models.CharField('page title',max_length=100,choices=Page.choices,default=Page.HOME)
+    page = models.CharField('page title',max_length=10,choices=Page.choices)
 
     image = models.ImageField('image',upload_to='slider/',default='images/default.jpg')
 

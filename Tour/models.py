@@ -1,5 +1,4 @@
 from django.db import models
-from rest_framework.fields import CharField, ImageField
 
 
 class Service(models.Model):
