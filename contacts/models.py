@@ -8,4 +8,4 @@ class Contact(models.Model):
     email = models.EmailField('Email', unique=True, null=True, blank=True)
 
     def __str__(self):
-        return "КОНТАКТЫ"
+        return 'Контакты'

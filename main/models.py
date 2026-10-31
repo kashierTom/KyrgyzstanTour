@@ -1,32 +1,37 @@
 from django.db import models
 
-
-
-class MainPagePicture(models.Model):
-    pictures = models.ImageField('picture of main page',
-                                 upload_to="main_page/",
-                                 blank=True,
-                                 null=True,)
-
-
-    def __str__(self):
-        return self.pictures.name
-
-
-class MainPageTitle(models.Model):
+class TitleAndDescriptions(models.Model):
     title = models.CharField('title of main page',max_length=100)
     subtitle = models.CharField('subtitle of main page',max_length=100,blank=True)
+    description = models.TextField("Description")
 
     def __str__(self):
         return self.title
 
 
 
-class Description(models.Model):
-    upper_text = models.TextField("Description")
+class ImageSlider (models.Model):
+
+    class Page(models.TextChoices):
+        HOME = 'home', 'Главная страница'
+        TOURS = 'tours', 'Туры'
+
+    page = models.CharField('page title',max_length=100,choices=Page.choices,default=Page.HOME)
+
+    image = models.ImageField('image',upload_to='slider/',default='images/default.jpg')
+
+    order = models.PositiveIntegerField('порядок показа',default=0)
+
+    is_active = models.BooleanField(default=True)
 
     class Meta:
-        verbose_name = "Description"
+        ordering = ('order','id')
+        verbose_name = "Фото слайдера"
+        verbose_name_plural = "Фото слайдера"
+
+    def __str__(self):
+        return f'{self.get_page_display()} - {self.order}'
+
 
 
 class TourFeatures(models.Model):
