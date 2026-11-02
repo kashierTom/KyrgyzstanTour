@@ -1,6 +1,11 @@
 from django.urls import path
+
 from . import views
+from .views import *
+
 
 urlpatterns = [
-    path('', views.index, name='index'),
+    path('api/', views.api_overview, name='overview'),
+    path('site/', HomePageView.as_view(), name='site'),
+    path('api/tours/', ToursPageView.as_view(), name='tours' ),
 ]

@@ -1,7 +1,7 @@
 import rest_framework.serializers as serializers
 from .models import *
 
-class TitleSerializer(serializers.ModelSerializer):
+class TitleAndDescriptionsSerializer(serializers.ModelSerializer):
     class Meta:
          model = TitleAndDescriptions
          fields = [

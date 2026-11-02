@@ -1,19 +1,43 @@
-# main/views.py
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from django.shortcuts import render
 from .models import *
+from .serializers import  *
 
 
-def index(request):
-    content = MainPagePicture.objects.first()
+class HomePageView(APIView):
 
-    features = TourFeatures.objects.filter(
-        is_active=True
-    ).order_by("order")
+    def get(self, request):
+        context = TitleAndDescriptions.objects.filter(
+            page=TitleAndDescriptions.Page.HOME,
+            is_active=True
+        )
 
-    context = {
-        "content": content,
-        "features": features,
+        serializer = TitleAndDescriptionsSerializer(
+            context, many=True
+        )
+
+        return Response(serializer.data)
+
+
+class ToursPageView(APIView):
+
+    def get(self, request):
+        context = TitleAndDescriptions.objects.filter(
+            page=TitleAndDescriptions.Page.TOURS,
+            is_active=True
+        )
+        serializer = TitleAndDescriptionsSerializer(
+            context, many=True
+        )
+
+        return Response(serializer.data)
+
+@api_view(['GET'])
+def api_overview(request):
+    api_urls ={
+        'home': '/api/v1/home/',
+        'tours': '/api/v1/tours/',
     }
-
-    return render(request,  context)
+    return Response(api_urls)
