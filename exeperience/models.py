@@ -8,8 +8,8 @@ class Gallery(models.Model):
         Location,
         blank=True,
         null=True,
-        related_name='Gallery',
-        verbose_name='Галлерея'
+        related_name='galleries',
+        verbose_name='Локация'
     )
 
     def __str__(self):
@@ -23,13 +23,14 @@ class Experience(models.Model):
         Location,
         blank=True,
         null=True,
-        related_name='Gallery',
-        verbose_name='Галлерея'
+        related_name='experiences',
+        verbose_name='Локация'
     )
     text = models.CharField(verbose_name='Короткая история', max_length=100, blank=True, null=True)
     gallery = models.ManyToManyField(
         Gallery,
-        related_name='Experience',
+        related_name='experiences',
+        verbose_name='Галлерея'
 
     )
 
