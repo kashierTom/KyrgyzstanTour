@@ -10,13 +10,6 @@ class Service(models.Model):
         return self.name
 
 
-class Location(models.Model):   # ЛОКАЦИЯ (место, страна)
-    place = models.CharField('Место', max_length=80, unique=True)
-    country = models.CharField('Стран', max_length=80)
-
-    def __str__(self):
-        return f"{self.place} - {self.country}"
-
 
 class Tour(models.Model):                               #ТУР
     title = models.CharField('Название',max_length=80, unique=True)
