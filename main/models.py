@@ -1,4 +1,5 @@
 from django.db import models
+from django_countries.fields import CountryField
 
 class TitleAndDescriptions(models.Model):
     class Page(models.TextChoices):
@@ -60,7 +61,7 @@ class TourFeatures(models.Model):
 
 class Location(models.Model):   # ЛОКАЦИЯ (место, страна)
     place = models.CharField('Место', max_length=80, unique=True)
-    country = models.CharField('Стран', max_length=80)
+    country = CountryField('country')
 
     def __str__(self):
         return f"{self.place} - {self.country}"
