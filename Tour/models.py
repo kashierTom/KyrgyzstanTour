@@ -38,6 +38,7 @@ class Tour(models.Model):                               #ТУР
         Service,
         related_name='services',
         verbose_name='услуги',
+
         blank=True
     )
 
@@ -65,3 +66,5 @@ class TourDay(models.Model):
     activities = models.CharField('Активности', max_length=80, blank=True, null=True)
     overnight = models.CharField('Ночевка', max_length=80, blank=True, null=True)
 
+    def __str__(self):
+        return self.title

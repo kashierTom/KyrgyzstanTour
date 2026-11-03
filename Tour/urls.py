@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.urls import path, include
 
-from .models import Tour, TourDay, Service
+from .views import TourListView
 
-path('')
+urlpatterns = [
+    path('', TourListView.as_view(), name='tour-list'),
+]
