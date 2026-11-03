@@ -27,13 +27,13 @@ class ImageSliderSerializer(serializers.ModelSerializer):
         ]
 
 
-class TourFeaturesSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = TourFeatures
-        fields = [
-            'id',
-            'title',
-            'subtitle',
-        ]
+# class TourFeaturesSerializer(serializers.ModelSerializer):
+#     class Meta:
+#         model = TourFeatures
+#         fields = [
+#             'id',
+#             'title',
+#             'subtitle',
+#         ]
 
 

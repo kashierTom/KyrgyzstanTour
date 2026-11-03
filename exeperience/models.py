@@ -10,6 +10,12 @@ class Gallery(models.Model):
         verbose_name='Локация'
     )
 
+    tour = models.ManyToManyField(
+        'Tour.Tour',
+        blank=True,
+        related_name='galleries',
+    )
+
     def __str__(self):
         return self.picture.name
 

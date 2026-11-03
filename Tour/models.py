@@ -15,14 +15,13 @@ class Service(models.Model):
 class Tour(models.Model):                               #ТУР
     title = models.CharField('Название',max_length=80, unique=True)
     subtitle = models.CharField('Подзаголовок', max_length=80)
+    summary = models.CharField('Краткое описание', null=True)
     description = models.TextField('Описание ')
     price = models.PositiveBigIntegerField('Цена')
     days = models.PositiveBigIntegerField('Дней', default=0)
     type = models.CharField('Тип тура', null=True, max_length=15)
     season = models.CharField('Сезон', null=True, max_length=30)
-    summary = models.CharField('Краткое описание', null=True)
     highlights = models.JSONField(default=list, blank=True, null=True)
-    picture = models.ImageField('Фото', upload_to='tour/')
     gallery = ManyToManyField(
         'exeperience.Gallery',
         related_name='gallery',
@@ -61,7 +60,7 @@ class TourDay(models.Model):
     )
     title = models.CharField('День, Локации', max_length=80, unique=True, null=True)
     subtitle = models.CharField('Краткое описание', max_length=80, blank=True, null=True)
-    text = models.JSONField('',default=list, blank=True, null=True)
+    text = models.JSONField('Описание',default=list, blank=True, null=True)
     bullets = models.JSONField('Список пунктов',default=list, blank=True, null=True)
     activities = models.CharField('Активности', max_length=80, blank=True, null=True)
     overnight = models.CharField('Ночевка', max_length=80, blank=True, null=True)

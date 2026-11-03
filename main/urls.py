@@ -4,6 +4,7 @@ from . import views
 from .views import *
 
 
+
 urlpatterns = [
     path('api/', views.api_overview, name='overview'),
     path('site/', HomePageView.as_view(), name='site'),

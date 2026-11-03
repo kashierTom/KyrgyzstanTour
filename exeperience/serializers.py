@@ -15,6 +15,7 @@ class GallerySerializer(serializers.ModelSerializer):
     class Meta:
         model = Gallery
         fields = (
-            'title',
+            'id',
+            # 'title',
             'picture'
         )
