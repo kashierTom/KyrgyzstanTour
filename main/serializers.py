@@ -1,5 +1,6 @@
-import rest_framework.serializers as serializers
-from .models import *
+from rest_framework import serializers
+
+from .models import TitleAndDescriptions, ImageSlider
 
 class TitleAndDescriptionsSerializer(serializers.ModelSerializer):
     class Meta:
