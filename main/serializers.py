@@ -1,17 +1,18 @@
 from rest_framework import serializers
 
-from .models import TitleAndDescriptions, ImageSlider
+from .models import PageContent, ImageSlider, TourFeatures
 
-class TitleAndDescriptionsSerializer(serializers.ModelSerializer):
+class PageContentSerializer(serializers.ModelSerializer):
     class Meta:
-         model = TitleAndDescriptions
+         model = PageContent
          fields = [
              'id',
              'page',
              'title',
             'subtitle',
             'description',
-             'is_active'
+             'video_url',
+             'is_active',
          ]
 
 
@@ -27,13 +28,15 @@ class ImageSliderSerializer(serializers.ModelSerializer):
         ]
 
 
-# class TourFeaturesSerializer(serializers.ModelSerializer):
-#     class Meta:
-#         model = TourFeatures
-#         fields = [
-#             'id',
-#             'title',
-#             'subtitle',
-#         ]
+class TourFeaturesSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TourFeatures
+        fields = [
+            'id',
+            'title',
+            'subtitle',
+            'order',
+            'is_active',
+        ]
 
 

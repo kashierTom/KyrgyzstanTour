@@ -34,6 +34,8 @@ class ToursPageView(APIView):
 
         return Response(serializer.data)
 
+
+
 @api_view(['GET'])
 def api_overview(request):
     api_urls ={
@@ -41,3 +43,5 @@ def api_overview(request):
         'tours': '/api/v1/tours/',
     }
     return Response(api_urls)
+
+
