@@ -1,6 +1,4 @@
-from xxlimited import Str
-
-from rest_framework.decorators import api_view
+from drf_spectacular.utils import extend_schema
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -15,6 +13,7 @@ from .serializers import *
 
 class BasePageView(APIView):
     page_key = None  # переопределяется в наследнике
+
 
     def get_page(self):
         return PageContent.objects.filter(page=self.page_key, is_active=True).first()
@@ -60,7 +59,9 @@ class HomePageView(APIView):
 
 class AboutPageView(BasePageView):
     page_key = PageChoices.ABOUT
+    from drf_spectacular.utils import extend_schema
 
+    @extend_schema(responses=AboutPageResponseSerializer)
     def get(self, request):
         page = self.get_page()
         ctx = {'request': request}
@@ -81,4 +82,5 @@ class AboutPageView(BasePageView):
                 'video': page.video_url if page else '',
             },
         })
+
 

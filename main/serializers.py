@@ -63,3 +63,15 @@ class AboutStatSerializer(serializers.ModelSerializer):
         ]
 
 
+class AboutBlockSerializer(serializers.Serializer):
+    title = serializers.CharField()
+    subtitle = serializers.CharField()
+    images = serializers.ListField(child=serializers.URLField())
+    sections = AboutSectionSerializer(many=True)
+    stats = AboutStatSerializer(many=True)
+    video = serializers.CharField()
+
+
+class AboutPageResponseSerializer(serializers.Serializer):
+    whyUs = AdvantageSerializer(many=True)
+    about = AboutBlockSerializer()
