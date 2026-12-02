@@ -59,9 +59,7 @@ class HomePageView(APIView):
 
 class AboutPageView(BasePageView):
     page_key = PageChoices.ABOUT
-    from drf_spectacular.utils import extend_schema
 
-    @extend_schema(responses=AboutPageResponseSerializer)
     def get(self, request):
         page = self.get_page()
         ctx = {'request': request}
