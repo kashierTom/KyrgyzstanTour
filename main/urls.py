@@ -1,18 +1,19 @@
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
-from contacts.views import ContactView
-from . import views
 from .views import *
 
 
 
 urlpatterns = [
-    # path('api/', views.api_overview, name='overview'),
-    path('site/', HomePageView.as_view(), name='site'), #главная
-    # path('about-us/', AboutUsPageView.as_view(), name='about'), #о нас
-    # path('tour/', ToursPageView.as_view(), name='tours' ), #страница туров
-    path('tours/', include('Tour.urls')),
-    path('contact/', include('contacts.urls')),
+    path('api/', include([
+        path('home/', HomePageView.as_view(), name='home'), #главная
+        path('tours/', include('Tour.urls')),
+        path('contact/', include('contacts.urls')),
+        path('about-us/', AboutPageView.as_view(), name='about'),
+        path('experience/', include('exeperience.urls')),
+        path('departures/', include('departures.urls')),
+    ])),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-    path('about/', AboutPageView.as_view(), name='about'),
- ]
