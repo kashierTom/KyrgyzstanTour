@@ -1,9 +1,13 @@
+from xxlimited import Str
+
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+import contacts
 from Tour.models import Tour
 from Tour.serializers import TourSerializer
+from contacts.models import Contact
 
 from .models import *
 from .serializers import PageContentSerializer, ImageSliderSerializer, TourFeaturesSerializer
@@ -31,6 +35,9 @@ class HomePageView(APIView):
             is_active=True
         ).order_by('order')
 
+        contacts = Contact.objects.first(
+        )
+
         data = {
             'name': "KyrgyzstanTourTrip",
             'hero': {
@@ -44,12 +51,9 @@ class HomePageView(APIView):
                 'title': highlights.title if highlights else '',
                 'text': highlights.text if highlights else '',
             }],
-            # 'toursBanner':{'title': "Our Tours", 'subtitle':TourSerializer(tour, many=True, context={'request': request}).data},
-
+            'contacts': {'phone': str(contacts.number) if contacts else '', 'whatsapp':str(contacts.number) if contacts else '', 'email':contacts.email if contacts else '', 'instagram': contacts.instagram if contacts else '',},
 
         }
-
-
 
         return Response(data)
 
