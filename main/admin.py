@@ -8,5 +8,5 @@ class SliderAdmin(admin.ModelAdmin):
     list_editable = ('page', 'is_active',)
     ordering = ('page', 'order',)
 
-admin.site.register(TitleAndDescriptions)
+
 admin.site.register(TourFeatures)

@@ -2,38 +2,67 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from Tour.models import Tour
+from Tour.serializers import TourSerializer
+
 from .models import *
-from .serializers import  *
+from .serializers import PageContentSerializer, ImageSliderSerializer, TourFeaturesSerializer
 
 
 class HomePageView(APIView):
 
     def get(self, request):
-        context = TitleAndDescriptions.objects.filter(
-            page=TitleAndDescriptions.Page.HOME,
+        home = PageContent.objects.filter(
+            page=PageChoices.HOME,
             is_active=True
+        ).first()
+
+        toursBanner = Tour.objects.filter(
+            is_active=True
+
         )
 
-        serializer = TitleAndDescriptionsSerializer(
-            context, many=True
-        )
+        slider = ImageSlider.objects.filter(
+            page=PageChoices.HOME,
+            is_active=True
+        ).order_by('order')
 
-        return Response(serializer.data)
+        highlights = TourFeatures.objects.filter(
+            is_active=True
+        ).order_by('order')
+
+        data = {
+            'name': "KyrgyzstanTourTrip",
+            'hero': {
+                'title': home.title if home else '',
+                'subtitle': home.subtitle if home else '',
+                'images': ImageSliderSerializer(slider, many=True, context={'request': request}).data
+            },
+            # 'trust': TourFeaturesSerializer(trust, many=True, context={'request': request}).data,
+            'mission': "*****",
+            'highlights': [{
+                'title': highlights.title if highlights else '',
+                'text': highlights.text if highlights else '',
+            }],
+            # 'toursBanner':{'title': "Our Tours", 'subtitle':TourSerializer(tour, many=True, context={'request': request}).data},
+
+
+        }
+
+
+
+        return Response(data)
+
+
+
 
 
 class ToursPageView(APIView):
-
-    def get(self, request):
-        context = TitleAndDescriptions.objects.filter(
-            page=TitleAndDescriptions.Page.TOURS,
-            is_active=True
-        )
-        serializer = TitleAndDescriptionsSerializer(
-            context, many=True
-        )
-
-        return Response(serializer.data)
-
+        def get(self, request):
+            tours = PageContent.objects.filter(
+                page=PageChoices.TOURS,
+            )
+            return Response(tours)
 
 
 @api_view(['GET'])

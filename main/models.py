@@ -28,7 +28,6 @@ class PageContent(models.Model):
 
 
 class ImageSlider (models.Model):
-
     page = models.CharField('page title',max_length=10,choices=PageChoices.choices)
     image = models.ImageField('image',upload_to='slider/')
     order = models.PositiveIntegerField('порядок показа',default=0)
@@ -71,8 +70,11 @@ class Advantage(models.Model):
     class Meta:
         ordering = ('order','id')
 
+    def __str__(self):
+        return self.title
 
-class AboutSection(models.Model):
+
+class AboutSection(models.Model): #О нас
     title = models.CharField('title',max_length=150)
     text = models.TextField('text',blank=True)
     image = models.ImageField('image',upload_to='about/', blank=True)
@@ -82,8 +84,11 @@ class AboutSection(models.Model):
     class Meta:
         ordering = ('order','id')
 
+    def __str__(self):
+        return self.title
 
-class AboutStat(models.Model):
+
+class AboutStat(models.Model): #статистика компании
     value = models.CharField('value',max_length=100)
     label = models.CharField('label',max_length=100)
     order = models.PositiveIntegerField('order',default=0)
@@ -91,3 +96,6 @@ class AboutStat(models.Model):
 
     class Meta:
         ordering = ('order','id')
+
+    def __str__(self):
+        return self.label
