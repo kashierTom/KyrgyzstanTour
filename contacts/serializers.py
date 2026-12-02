@@ -4,11 +4,9 @@ from .models import Contact
 
 
 class ContactSerializer(serializers.ModelSerializer):
+    phone = serializers.CharField(source='number')
+    whatsapp = serializers.CharField(source='number')
+
     class Meta:
         model = Contact
-        fields = (
-            'number',
-            'email',
-            'telegram',
-            'instagram',
-                  )
+        fields = ('phone', 'whatsapp', 'telegram','email', 'instagram')

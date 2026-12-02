@@ -21,11 +21,7 @@ class ImageSliderSerializer(serializers.ModelSerializer):
     class Meta:
         model = ImageSlider
         fields = [
-            'id',
-            'page',
             'image',
-            'order',
-            'is_active',
         ]
 
 
@@ -33,11 +29,8 @@ class TourFeaturesSerializer(serializers.ModelSerializer):
     class Meta:
         model = TourFeatures
         fields = [
-            'id',
             'title',
             'subtitle',
-            'order',
-            'is_active',
         ]
 
 
@@ -45,30 +38,28 @@ class AdvantageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Advantage
         fields = [
-            'id',
             'title',
-            'is_active',
+            'text',
         ]
 
 class AboutSectionSerializer(serializers.ModelSerializer):
     class Meta:
         model = AboutSection
         fields = [
-            'id',
             'title',
             'text',
             'image',
-            'is_active',
         ]
+
+        def get_text(self, obj):
+            return [p.strip() for p in obj.text.split('\n\n') if p.strip()]
 
 class AboutStatSerializer(serializers.ModelSerializer):
     class Meta:
         model = AboutStat
         fields = [
-            'id',
             'value',
             'label',
-            'is_active',
         ]
 
 

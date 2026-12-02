@@ -44,7 +44,7 @@ class ImageSlider (models.Model):
 
 
 class TourFeatures(models.Model):      #HIGHLIGHTS
-    title = models.CharField('title of tour features',max_length=80,default='title')
+    title = models.CharField('title of tour features',max_length=80)
     subtitle = models.CharField('subtitle of tour features',max_length=100,blank=True)
     order = models.PositiveIntegerField('order of tour features',default=0)
     is_active = models.BooleanField(default=True)
