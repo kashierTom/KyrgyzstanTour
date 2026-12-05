@@ -18,15 +18,6 @@ class ExperiencePageView(BasePageView):
             'contacts': self.get_contacts(),
         })
 
-class ExperienceView(APIView):
-
-    def get(self, request):
-        context = Experience.objects.all()
-        serializer = ExperienceSerializer(
-            context, many=True
-        )
-        return Response(serializer.data)
-
 class GalleryView(APIView):
     serializer_class = GallerySerializer
 
@@ -38,3 +29,12 @@ class GalleryView(APIView):
 
         return Response(serializer.data)
 
+
+class ExperienceView(APIView):
+
+    def get(self, request):
+        context = Experience.objects.all()
+        serializer = ExperienceSerializer(
+            context, many=True
+        )
+        return Response(serializer.data)

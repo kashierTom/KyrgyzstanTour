@@ -24,7 +24,9 @@ class ToursPageView(BasePageView):
 
 class TourListView(APIView):
     permission_classes = [AllowAny]
-
+    queryset = Tour.objects.filter(is_active=True).prefetch_related(
+        'tour_days', 'locations', 'gallery', 'services'
+    )
     def get(self, request):
         tours = Tour.objects.filter(is_active=True)
         serializer = TourSerializer(tours, many=True)
@@ -34,7 +36,9 @@ class TourListView(APIView):
 
 class TourDetailView(APIView):
     permission_classes = [AllowAny]
-
+    queryset = Tour.objects.filter(is_active=True).prefetch_related(
+        'tour_days', 'locations', 'gallery', 'services'
+    )
     def get(self, request, pk):
         try:
             tour = Tour.objects.get(pk=pk, is_active=True)
