@@ -11,6 +11,7 @@ class QueryLangMiddleware:
         if lang not in SUPPORTED:
             lang = 'en'
         translation.activate(lang)
+        request.LANGUAGE_CODE = lang
         response = self.get_response(request)
         translation.deactivate()
         return response
