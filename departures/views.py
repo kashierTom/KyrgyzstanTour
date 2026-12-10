@@ -12,10 +12,15 @@ class DepartureListView(APIView):
     def get(self,request):
         departures = Departure.objects.filter(
             is_active=True,
+            tour__is_active=True,
             start_date__gt=timezone.localdate(),
-        )
-        serializer = DepartureSerializer(departures, many=True)
+        ).select_related('tour')
 
+        tour_slug = request.query_params.get('tour')
+        if tour_slug:
+            departures = departures.filter(tour__slug=tour_slug)
+
+        serializer = DepartureSerializer(departures, many=True)
         return Response(serializer.data)
 
 

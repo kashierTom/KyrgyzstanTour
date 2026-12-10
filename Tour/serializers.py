@@ -42,6 +42,7 @@ class TourSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tour
         fields = ['id',
+                  'slug',
                   'title',
                   'country',
                   'days',
