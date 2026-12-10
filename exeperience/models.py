@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 
 class Gallery(models.Model):
@@ -16,6 +17,7 @@ class Gallery(models.Model):
 
 
 class Experience(models.Model):
+    slug = models.SlugField('Адрес(SLUG)', max_length=100, unique=True, null=True)
     title = models.CharField('Название', max_length=100)
     locations = models.ManyToManyField(
         'locations.Location',
@@ -31,8 +33,19 @@ class Experience(models.Model):
         verbose_name='Галлерея'
 
     )
+    is_active = models.BooleanField('Активна', default=True)
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(getattr(self, 'title_en', None) or self.title)
+            slug, n = base, 2
+            while Experience.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f'{base}-{n}'
+                n += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
 
 

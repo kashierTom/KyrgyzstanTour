@@ -11,7 +11,7 @@ class ExperienceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Experience
         fields = (
-            ('id', 'title', 'text', 'locations', 'picture')
+            ('id','slug', 'title', 'text', 'locations', 'picture')
 
         )
 

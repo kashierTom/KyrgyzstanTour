@@ -55,6 +55,7 @@ class TourSerializer(serializers.ModelSerializer):
                   'included',
                   'gallery',
                   'video',
+                  'slug',
 
                   ]
 

@@ -1,5 +1,6 @@
 from django.db import models
 from django.db.models import ManyToManyField
+from django.template.defaultfilters import slugify
 
 
 class Difficulty(models.TextChoices):
@@ -8,7 +9,8 @@ class Difficulty(models.TextChoices):
     HARD = 'Hard','Hard'
 
 
-class Tour(models.Model):                               #ТУР
+class Tour(models.Model):
+    slug = models.SlugField('Адрес (SLUG)',max_length=100, unique=True, blank=True)
     title = models.CharField('Название',max_length=80, unique=True)
     subtitle = models.CharField('Подзаголовок', max_length=80)
     summary = models.CharField('Краткое описание', null=True)
@@ -51,6 +53,17 @@ class Tour(models.Model):                               #ТУР
     def __str__(self):
         return self.title
 
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(getattr(self, 'title_en', None) or self.title)
+            slug, n = base, 2
+            while Tour.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f'{base}-{n}'
+                n += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
     class Meta:
         db_table = 'tour'
         ordering = ['-pk']
@@ -81,7 +94,8 @@ class TourDay(models.Model):
 
 class Service(models.Model):
     tour = models.ForeignKey(
-        Tour, on_delete=models.CASCADE, verbose_name='Тур')
+        'Tour', on_delete=models.CASCADE,
+        related_name='services', verbose_name='Тур')
     name = models.CharField(max_length=80)
     description = models.CharField(max_length=300)
     icon = models.ImageField(upload_to='service/', blank=True, null=True)

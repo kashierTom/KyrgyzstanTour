@@ -1,7 +1,7 @@
-from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
+from django.shortcuts import get_object_or_404
 
 from main.models import  PageChoices
 from main.views import BasePageView
@@ -36,19 +36,15 @@ class TourListView(APIView):
 
 class TourDetailView(APIView):
     permission_classes = [AllowAny]
-    queryset = Tour.objects.filter(is_active=True).prefetch_related(
-        'tour_days', 'locations', 'gallery', 'services'
-    )
-    def get(self, request, pk):
-        try:
-            tour = Tour.objects.get(pk=pk, is_active=True)
-        except Tour.DoesNotExist:
-            return Response(status=status.HTTP_404_NOT_FOUND)
-        serializer = TourSerializer(
-            tour,
-            context={'request': request}
-        )
 
+    def get(self, request, slug):
+        tour = get_object_or_404(
+            Tour.objects.filter(is_active=True).prefetch_related(
+                'tour_days', 'locations', 'gallery', 'services'
+            ),
+            slug=slug,
+        )
+        serializer = TourSerializer(tour, context={'request': request})
         return Response(serializer.data)
 
 

@@ -1,3 +1,5 @@
+from django.contrib.contenttypes import prefetch
+from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -37,4 +39,18 @@ class ExperienceView(APIView):
         serializer = ExperienceSerializer(
             context, many=True
         )
+        return Response(serializer.data)
+
+class ExperienceDetailView(APIView):
+
+    serializer_class = ExperienceSerializer
+
+    def get(self, request, slug):
+        exp = get_object_or_404(
+            Experience.objects.filter(is_active=True).prefetch_related(
+                'gallery','locations',
+            ),
+            slug=slug,
+        )
+        serializer = ExperienceSerializer(exp, context={'request': request})
         return Response(serializer.data)

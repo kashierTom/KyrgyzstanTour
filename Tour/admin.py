@@ -1,17 +1,24 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin, TranslationTabularInline
+
 from .models import Tour,  Service, TourDay
 
-class TourDayInline(admin.TabularInline):
+class TourDayInline(TranslationTabularInline):
     model = TourDay
     extra = 1
 
-class ServiceInline(admin.TabularInline):
-        model = Service
-        extra = 1
+class ServiceInline(TranslationTabularInline):
+    model = Service
+    extra = 1
 
 @admin.register(Tour)
-class TourAdmin(admin.ModelAdmin):
+class TourAdmin(TranslationAdmin):
+    # group_fieldsets = True
     inlines = [TourDayInline, ServiceInline]
+    prepopulated_fields = {"slug": ("title",)}
 
-admin.site.register(Service)
+@admin.register(Service)
+class ServiceAdmin(TranslationAdmin):
+    list_display =('name', 'description')
+
 admin.site.register(TourDay)
