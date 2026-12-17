@@ -28,7 +28,7 @@ SECRET_KEY = os.environ['SECRET_KEY']
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['http://localhost:3000','https://site.com',]
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(' ')
 
 
 # Application definition
@@ -59,6 +59,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'kyrgzstantour.middleware.QueryLangMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -168,3 +169,10 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'KyrgyzstanTourTrip API',
     'VERSION': '1.0.0',
 }
+
+INSTALLED_APPS += ['corsheaders']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+MEDIA_ROOT = os.environ.get('MEDIA_ROOT', BASE_DIR / 'media')
+CORS_ALLOWED_ORIGINS = os.environ.get('CORS_ORIGINS', 'http://localhost:3000').split(',')
+CSRF_TRUSTED_ORIGINS = os.environ.get('CSRF_ORIGINS', 'http://localhost:8000').split(',')
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

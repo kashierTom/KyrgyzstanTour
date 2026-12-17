@@ -9,4 +9,4 @@ media/
 staticfiles/
 .idea/
 .vscode/
-.DS_Store
+.DS_Storedb.sqlite3

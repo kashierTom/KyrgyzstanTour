@@ -35,3 +35,5 @@ swagger-spec-validator==3.0.4
 types-PyYAML==6.0.12.20260906
 typing_extensions==4.16.0
 uritemplate==4.2.0
+gunicorn
+whitenoise
